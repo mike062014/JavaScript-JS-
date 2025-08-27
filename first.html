@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+    <style>
+        body{
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .calculator{
+            display: inline-block;
+            border: 2px solid black;
+            border-radius: 10px ;
+            background-color: grey;
+            padding: 20px;
+        }
+        .display{
+            height: 40px;
+            width: 100%;
+            text-align: right;
+            padding: 5px;
+            margin-bottom: 10px;
+            padding-left: 00px;
+            font-size: 40px;
+        }
+        button{
+            width: 60px;
+            height: 40px;
+            cursor: pointer;
+            background-color: green;
+            margin: 5px;
+        }
+        button:hover{
+            background-color: rgb(7, 228, 7);
+        }
+    </style>
+    <body>
+        <h1 id="myH">My Calculater</h1>
+        <p id="myP">By Michael</p>
+        <div  class="calculator">
+            <input type="text" id="display" class="display" disabled>
+            <div>
+                <button onclick="append_value('7')">7</button>
+                <button onclick="append_value('8')">8</button>
+                <button onclick="append_value('9')">9</button>
+                <button onclick="append_value('/')">÷</button><br>
+                <button onclick="append_value('4')">4</button>
+                <button onclick="append_value('5')">5</button>
+                <button onclick="append_value('6')">6</button>
+                <button onclick="append_value('*')">*</button><br>
+                <button onclick="append_value('1')">1</button>
+                <button onclick="append_value('2')">2</button>
+                <button onclick="append_value('3')">3</button>
+                <button onclick="append_value('-')">-</button><br>
+                <button onclick="append_value('0')">0</button>
+                <button onclick="clear_display()">CE</button>
+                <button onclick="append_value('+')">+</button><br>
+                <button onclick="calculate()">=</button>
+            </div>
+        </div>
+        <script>
+            const display = document.getElementById('display');
+
+            function append_value(value){
+                display.value += value;
+            }
+            function clear_display(){
+                display.value = '';
+            }
+            function calculate(){
+                try {
+                    display.value = eval(display.value)
+                }
+                catch (error){
+                    display.value - 'Error'
+                }
+            }
+
+        </script>
+    </body>
+</html>
